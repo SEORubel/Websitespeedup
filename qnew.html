@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rubel Islam | Shopify & Squarespace Speed Optimization Expert</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--primary:#2563eb;
+--secondary:#38bdf8;
+--dark:#0f172a;
+--card:#1e293b;
+--text:#f8fafc;
+--muted:#94a3b8;
+--success:#22c55e;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:var(--dark);
+color:var(--text);
+overflow-x:hidden;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+section{
+padding:100px 0;
+}
+
+h1,h2,h3{
+font-weight:700;
+}
+
+p{
+color:var(--muted);
+line-height:1.8;
+}
+
+.btn{
+display:inline-block;
+padding:15px 30px;
+border-radius:10px;
+text-decoration:none;
+font-weight:600;
+transition:.3s;
+}
+
+.btn-primary{
+background:var(--primary);
+color:white;
+}
+
+.btn-primary:hover{
+transform:translateY(-3px);
+}
+
+.btn-outline{
+border:1px solid var(--secondary);
+color:var(--secondary);
+margin-left:10px;
+}
+
+.btn-outline:hover{
+background:var(--secondary);
+color:white;
+}
+
+.section-title{
+font-size:40px;
+text-align:center;
+margin-bottom:60px;
+}
+
+/* Navbar */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+z-index:999;
+background:rgba(15,23,42,.9);
+backdrop-filter:blur(12px);
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 0;
+}
+
+.logo{
+font-size:28px;
+font-weight:800;
+color:white;
+}
+
+.logo span{
+color:var(--secondary);
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+}
+
+.menu-btn{
+display:none;
+font-size:30px;
+cursor:pointer;
+}
+
+/* Hero */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+background:
+radial-gradient(circle at top right,
+rgba(37,99,235,.5),
+transparent 40%);
+}
+
+.hero-content{
+max-width:800px;
+}
+
+.badge{
+display:inline-block;
+padding:10px 20px;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.1);
+border-radius:50px;
+margin-bottom:20px;
+}
+
+.hero h1{
+font-size:65px;
+line-height:1.1;
+margin-bottom:20px;
+}
+
+.hero h1 span{
+color:var(--secondary);
+}
+
+.hero p{
+font-size:20px;
+margin-bottom:35px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+margin-top:60px;
+gap:30px;
+}
+
+.stat{
+background:rgba(255,255,255,.04);
+padding:25px;
+border-radius:15px;
+text-align:center;
+}
+
+.stat h3{
+font-size:40px;
+color:var(--secondary);
+}
+
+/* Cards */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:var(--card);
+padding:30px;
+border-radius:20px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card h3{
+margin-bottom:15px;
+}
+
+/* Portfolio */
+
+.portfolio-item{
+background:linear-gradient(
+135deg,
+#1e293b,
+#334155
+);
+padding:30px;
+border-radius:20px;
+}
+
+/* Testimonials */
+
+.testimonial{
+background:#1e293b;
+padding:35px;
+border-radius:20px;
+}
+
+.stars{
+font-size:22px;
+color:gold;
+margin-bottom:15px;
+}
+
+/* Contact */
+
+.contact-box{
+background:linear-gradient(
+135deg,
+#1e293b,
+#334155
+);
+padding:60px;
+border-radius:25px;
+text-align:center;
+}
+
+.contact-box h2{
+margin-bottom:20px;
+}
+
+.contact-box p{
+margin-bottom:30px;
+}
+
+.whatsapp{
+background:#25D366;
+color:white;
+}
+
+/* Footer */
+
+footer{
+padding:30px;
+text-align:center;
+border-top:1px solid rgba(255,255,255,.08);
+}
+
+/* Animation */
+
+.fade{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.fade.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:42px;
+}
+
+.stats{
+grid-template-columns:1fr;
+}
+
+.menu-btn{
+display:block;
+}
+
+.nav-links{
+position:absolute;
+top:80px;
+left:0;
+width:100%;
+background:#0f172a;
+flex-direction:column;
+padding:30px;
+display:none;
+}
+
+.nav-links.active{
+display:flex;
+}
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+<div class="container navbar">
+
+<div class="logo">
+Rubel<span>.</span>
+</div>
+
+<div class="menu-btn" id="menuBtn">
+☰
+</div>
+
+<div class="nav-links" id="navLinks">
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#portfolio">Portfolio</a>
+<a href="#contact">Contact</a>
+</div>
+
+</div>
+</nav>
+
+<section class="hero">
+
+<div class="container">
+
+<div class="hero-content fade">
+
+<div class="badge">
+🚀 Shopify & Squarespace Performance Expert
+</div>
+
+<h1>
+Speed Up Your Website &
+<span>Increase Conversions</span>
+</h1>
+
+<p>
+I help Shopify and Squarespace businesses achieve
+90+ Google PageSpeed scores, improve Core Web Vitals,
+boost SEO rankings and increase sales.
+</p>
+
+<a href="#contact" class="btn btn-primary">
+Hire Me
+</a>
+
+<a href="#portfolio" class="btn btn-outline">
+View Results
+</a>
+
+<div class="stats">
+
+<div class="stat">
+<h3 class="counter" data-target="150">0</h3>
+<p>Projects Completed</p>
+</div>
+
+<div class="stat">
+<h3 class="counter" data-target="95">0</h3>
+<p>Average Speed Score</p>
+</div>
+
+<div class="stat">
+<h3 class="counter" data-target="100">0</h3>
+<p>Client Satisfaction</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<div class="container">
+
+<h2 class="section-title fade">About Me</h2>
+
+<div class="grid">
+
+<div class="card fade">
+<h3>Who I Am</h3>
+
+<p>
+Professional Shopify and Squarespace performance
+specialist helping businesses create lightning-fast
+websites with excellent user experience.
+</p>
+</div>
+
+<div class="card fade">
+<h3>What I Deliver</h3>
+
+<p>
+✔ Core Web Vitals Optimization<br>
+✔ Faster Loading Speed<br>
+✔ Image Optimization<br>
+✔ CSS & JavaScript Optimization<br>
+✔ Technical SEO Improvements
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="services">
+
+<div class="container">
+
+<h2 class="section-title fade">Services</h2>
+
+<div class="grid">
+
+<div class="card fade">
+<h3>Shopify Speed Optimization</h3>
+<p>Improve loading speed and increase conversions.</p>
+</div>
+
+<div class="card fade">
+<h3>Squarespace Optimization</h3>
+<p>Enhance template performance and user experience.</p>
+</div>
+
+<div class="card fade">
+<h3>Core Web Vitals</h3>
+<p>Improve LCP, CLS and INP metrics.</p>
+</div>
+
+<div class="card fade">
+<h3>Technical SEO</h3>
+<p>Performance-focused SEO improvements.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="portfolio">
+
+<div class="container">
+
+<h2 class="section-title fade">Recent Results</h2>
+
+<div class="grid">
+
+<div class="portfolio-item fade">
+<h3>Shopify Store</h3>
+<p>Speed Score Improved from 42 → 96</p>
+</div>
+
+<div class="portfolio-item fade">
+<h3>Squarespace Website</h3>
+<p>LCP Reduced from 6.5s → 1.8s</p>
+</div>
+
+<div class="portfolio-item fade">
+<h3>Fashion Brand</h3>
+<p>Passed Core Web Vitals Successfully</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title fade">Client Reviews</h2>
+
+<div class="testimonial fade">
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>
+Rubel dramatically improved our Shopify store speed.
+The website feels much faster and our conversions increased.
+Highly recommended.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<div class="container">
+
+<div class="contact-box fade">
+
+<h2>Ready To Speed Up Your Website?</h2>
+
+<p>
+Get a professional website performance audit today.
+</p>
+
+<a href="https://wa.me/8801755300967"
+class="btn whatsapp">
+Chat On WhatsApp
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Rubel Islam | Shopify & Squarespace Speed Optimization Expert
+</footer>
+
+<script>
+
+/* Mobile Menu */
+
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+
+menuBtn.onclick=()=>{
+navLinks.classList.toggle('active');
+};
+
+/* Counter Animation */
+
+const counters=document.querySelectorAll('.counter');
+
+const runCounter=()=>{
+counters.forEach(counter=>{
+
+const target=+counter.dataset.target;
+const count=+counter.innerText;
+
+const increment=target/100;
+
+if(count<target){
+counter.innerText=Math.ceil(count+increment);
+setTimeout(runCounter,20);
+}else{
+counter.innerText=target;
+}
+});
+};
+
+runCounter();
+
+/* Scroll Animation */
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+
+});
+
+},{threshold:.2});
+
+document.querySelectorAll('.fade').forEach(el=>{
+observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
